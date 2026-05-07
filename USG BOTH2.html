@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>USG Abdomen & Pelvis | Enhanced Readability Report</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Roboto (Primary) + system fallback -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,400;1,500;1,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary-dark: #0a2b3e;
+      --primary: #1a6d9f;
+      --male-accent: #1c6d9e;
+      --female-accent: #b54173;
+      --card-radius: 24px;
+      --input-radius: 18px;
+      --shadow-md: 0 12px 24px -8px rgba(0, 0, 0, 0.08);
+    }
+    
+    body {
+      /* ROBOTO as primary font - clean, professional, excellent readability */
+      font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: #f4f7fc;
+      color: #1a2c3e;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-weight: 400;
+      letter-spacing: normal;
+      font-size: 16px; /* Increased base font size */
+    }
+    
+    /* Consistent Roboto across all form elements */
+    .form-input-modern, .form-select, .measure-input-xs, input, select, textarea, button, .btn {
+      font-family: 'Roboto', system-ui, sans-serif;
+      font-weight: 400;
+    }
+    
+    .modern-header {
+      background: linear-gradient(125deg, #0c2f46 0%, #1a5b7e 100%);
+      color: white;
+      padding: 1.2rem 0;
+      margin-bottom: 1.5rem;
+    }
+    
+    .female-header {
+      background: linear-gradient(125deg, #642a4b 0%, #aa4a77 100%);
+    }
+    
+    .header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    
+    .logo-title-area {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    
+    .report-logo-icon {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 28px;
+      font-size: 1.6rem;
+    }
+    
+    .title-stack h1 {
+      font-weight: 700;
+      font-size: 1.85rem; /* Slightly larger */
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+      font-family: 'Roboto', sans-serif;
+    }
+    
+    .title-stack p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-bottom: 0;
+      font-weight: 400;
+    }
+    
+    .header-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 50px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    
+    .form-card-modern {
+      background: white;
+      border-radius: var(--card-radius);
+      padding: 1.8rem;
+      margin-bottom: 1.8rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+    
+    .section-header {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem; /* Increased section header */
+      color: #1a5579;
+      border-left: 5px solid var(--primary);
+      padding-left: 0.9rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.2px;
+    }
+    
+    .female-section-header {
+      border-left-color: var(--female-accent);
+      color: #9d3b68;
+    }
+    
+    .gender-toggle {
+      background: #f0f2f5;
+      border-radius: 60px;
+      display: inline-flex;
+      flex-wrap: nowrap;
+    }
+    
+    .gender-option {
+      padding: 0.55rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem; /* Increased */
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-family: 'Roboto', sans-serif;
+    }
+    
+    .gender-option i {
+      margin-right: 8px;
+    }
+    
+    .gender-male-active {
+      background: var(--male-accent);
+      color: white;
+      box-shadow: 0 4px 8px rgba(28, 109, 158, 0.25);
+    }
+    
+    .gender-female-active {
+      background: var(--female-accent);
+      color: white;
+      box-shadow: 0 4px 8px rgba(181, 65, 115, 0.25);
+    }
+    
+    .form-input-modern {
+      border: 1px solid #e2edf2;
+      border-radius: var(--input-radius);
+      padding: 0.8rem 1.1rem;
+      font-size: 0.95rem; /* Increased */
+      font-weight: 400;
+      background: #ffffff;
+      width: 100%;
+      transition: all 0.2s;
+    }
+    
+    .form-input-modern:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 109, 159, 0.2);
+      outline: none;
+    }
+    
+    .measure-badge-sm {
+      background: #f0f4fa;
+      border-radius: 40px;
+      padding: 0.3rem 1.1rem;
+      font-size: 0.8rem; /* Increased */
+      font-weight: 600;
+      color: #1f4e72;
+      display: inline-block;
+      font-family: 'Roboto', sans-serif;
+    }
+    
+    .measure-input-xs {
+      width: 75px; /* Slightly wider for better readability */
+      text-align: center;
+      border-radius: 14px;
+      border: 1px solid #dee4ec;
+      padding: 0.55rem 0;
+      font-weight: 500;
+      background: #fff;
+      font-size: 0.9rem;
+      font-family: 'Roboto', monospace;
+    }
+    
+    .measure-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    
+    .gender-bg-male, .gender-bg-female {
+      border-radius: 20px;
+      padding: 1.3rem;
+      margin-top: 1.2rem;
+    }
+    
+    .gender-bg-male {
+      background: #f5faff;
+      border: 1px solid #dceafa;
+    }
+    
+    .gender-bg-female {
+      background: #fffafd;
+      border: 1px solid #ffe0ef;
+    }
+    
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 2rem;
+    }
+    
+    .btn-modern-primary, .btn-print-modern, .btn-reset-modern {
+      border-radius: 60px;
+      padding: 0.8rem 1.8rem;
+      font-weight: 600;
+      font-size: 0.95rem; /* Increased */
+      transition: all 0.2s;
+      border: none;
+      font-family: 'Roboto', sans-serif;
+      letter-spacing: 0px;
+    }
+    
+    .btn-modern-primary {
+      background: linear-gradient(95deg, #1a6d9f, #115a86);
+      color: white;
+    }
+    
+    .btn-modern-primary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(95deg, #115a86, #0e486c);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-print-modern {
+      background: #f3b33d;
+      color: #2c2c2c;
+    }
+    
+    .btn-reset-modern {
+      background: #eef2f8;
+      border: 1px solid #cddfec;
+      color: #2c4e6e;
+    }
+    
+    .preview-card-modern {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2rem;
+    }
+    
+    .preview-header-color {
+      background: #1a5b7e;
+      padding: 1.2rem 1.8rem;
+      color: white;
+    }
+    
+    .female-preview-header {
+      background: #aa4a77;
+    }
+    
+    .preview-body-editable {
+      padding: 2rem; /* More padding for comfort */
+      background: white;
+      font-size: 1rem; /* SIGNIFICANTLY INCREASED output font size */
+      line-height: 1.65;
+      color: #000000;
+      font-family: 'Roboto', system-ui, sans-serif;
+      font-weight: 400;
+    }
+    
+    .preview-body-editable * {
+      color: #000000 !important;
+      font-family: 'Roboto', system-ui, sans-serif !important;
+    }
+    
+    .findings-print-title {
+      font-weight: 700;
+      font-size: 0.95rem; /* Increased from 0.8rem */
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1.5px solid #cccccc;
+      display: inline-block;
+      margin-top: 1.1rem;
+      margin-bottom: 0.6rem;
+      color: #000000 !important;
+      font-family: 'Roboto', sans-serif;
+    }
+    
+    .impression-gold {
+      background: #f5f5f5;
+      border-left: 4px solid #666666;
+      padding: 1.1rem 1.4rem;
+      border-radius: 12px;
+      margin-top: 1.4rem;
+      font-size: 1rem;
+    }
+    
+    /* Labels and text elements increased */
+    label, .fw-semibold, .fw-bold, .small {
+      font-size: 0.88rem;
+    }
+    
+    .small {
+      font-size: 0.82rem;
+    }
+    
+    /* Row spacing adjustment */
+    .row > [class*="col-"] {
+      margin-bottom: 1rem;
+    }
+    
+    @media (max-width: 640px) {
+      body { font-size: 14px; }
+      .form-card-modern { padding: 1.2rem; }
+      .modern-header { padding: 1rem 0; }
+      .title-stack h1 { font-size: 1.5rem; }
+      .header-content { flex-direction: column; align-items: stretch; text-align: center; }
+      .gender-toggle { width: 100%; justify-content: center; }
+      .measure-input-xs { width: 65px; font-size: 0.85rem; }
+      .action-buttons button { flex: 1 1 auto; min-width: 120px; }
+      .preview-body-editable { padding: 1.2rem; font-size: 0.95rem; }
+      .findings-print-title { font-size: 0.85rem; }
+    }
+    
+    [contenteditable="true"] {
+      cursor: text;
+      word-break: break-word;
+    }
+    
+    [contenteditable="true"]:focus {
+      outline: 2px solid #1a6d9f;
+      border-radius: 16px;
+      background: #fefef9;
+    }
+    
+    select.form-input-modern option:checked {
+      font-weight: 700;
+      background: #e6f0f9;
+    }
+    
+    /* Roboto label styling */
+    label, .fw-semibold, .fw-bold {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 500;
+      letter-spacing: normal;
+    }
+    
+    /* Print media also uses Roboto with increased size */
+  </style>
+  
+  <style media="print">
+    @page {
+      size: A4;
+      margin: 1.8cm 1.5cm;
+    }
+    
+    body {
+      background: white;
+      padding: 0;
+      margin: 0;
+      font-family: 'Roboto', system-ui, sans-serif;
+      font-size: 11pt; /* Slightly larger for print */
+    }
+    
+    .modern-header, .form-card-modern, .action-buttons, .gender-toggle, 
+    .preview-header-color, .btn, button, .header-badge, .report-logo-icon {
+      display: none !important;
+    }
+    
+    .preview-card-modern {
+      display: block !important;
+      box-shadow: none;
+      margin: 0;
+      padding: 0;
+      background: white;
+    }
+    
+    .preview-body-editable {
+      padding: 0;
+      margin: 0;
+      background: white;
+      font-family: 'Roboto', system-ui, sans-serif;
+      font-size: 11pt; /* Larger print font */
+      line-height: 1.6;
+      color: black !important;
+    }
+    
+    .preview-body-editable * {
+      color: black !important;
+      font-family: 'Roboto', system-ui, sans-serif !important;
+    }
+    
+    .printable-report {
+      max-width: 100%;
+    }
+    
+    .printable-report h5 {
+      font-family: 'Roboto', sans-serif;
+      font-size: 18pt; /* Larger print heading */
+      font-weight: 700;
+      letter-spacing: normal;
+      color: black !important;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid #000000;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    
+    .printable-report .findings-print-title {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: black !important;
+      border-bottom: 1px solid #999999;
+      display: inline-block;
+      margin-top: 14px;
+      margin-bottom: 7px;
+      padding-right: 8px;
+    }
+    
+    .printable-report strong {
+      font-weight: 700;
+      color: black !important;
+    }
+    
+    .printable-report .impression-gold {
+      background: #f0f0f0;
+      border-left: 3px solid #666666;
+      padding: 12px 16px;
+      margin-top: 16px;
+      font-size: 11pt;
+    }
+    
+    .printable-report hr {
+      margin: 12px 0;
+      border: 0;
+      height: 1px;
+      background: #cccccc;
+    }
+    
+    * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  </style>
+</head>
+<body>
+
+<header class="modern-header" id="dynamicHeader">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo-title-area">
+        <div class="report-logo-icon"><i class="fas fa-waveform fa-xl"></i></div>
+        <div class="title-stack">
+          <h1 class="fw-bold mb-0">USG Abdomen <span id="genderHeaderTag">+ Pelvis</span></h1>
+          <p class="small opacity-75 mb-0" id="subHeaderText">Comprehensive Ultrasound | Male & Female Protocol</p>
+        </div>
+      </div>
+      <div class="header-badge"><i class="far fa-calendar-alt me-1"></i> <span id="liveDate"></span></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="form-card-modern">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h3 class="section-header mb-0" id="sectionTitleDynamic"><i class="fas fa-stethoscope me-2"></i>Patient & Metrics</h3>
+      <div class="gender-toggle">
+        <div class="gender-option" id="maleGenderToggle"><i class="fas fa-mars"></i> MALE</div>
+        <div class="gender-option" id="femaleGenderToggle"><i class="fas fa-venus"></i> FEMALE</div>
+      </div>
+    </div>
+    
+    <div class="row g-3">
+      <div class="col-6 col-md-2"><label class="fw-semibold small">Ref. No.</label><input type="text" id="refno" class="form-control form-input-modern" placeholder="Ref No"></div>
+      <div class="col-6 col-md-2"><label class="fw-semibold small">Emp ID</label><input type="text" id="empid" class="form-control form-input-modern" placeholder="ID"></div>
+      <div class="col-12 col-md-4"><label class="fw-semibold small">Name</label><input type="text" id="name" class="form-control form-input-modern" placeholder="Full name"></div>
+      <div class="col-6 col-md-2"><label class="fw-semibold small">Age (Yrs)</label><input type="number" id="age" class="form-control form-input-modern" placeholder="Years"></div>
+      <div class="col-6 col-md-2"><label class="fw-semibold small">Exam Date</label><input type="date" id="examDate" class="form-control form-input-modern"></div>
+    </div>
+    
+    <div class="mt-4">
+      <div class="d-flex gap-2 mb-3 align-items-center flex-wrap"><i class="fas fa-ruler-combined text-secondary"></i><span class="fw-bold">Organ Measurements</span></div>
+      <div class="row g-3 align-items-end">
+        <div class="col-sm-4 col-md-3"><label class="measure-badge-sm mb-1 d-inline-block">Spleen (cm)</label><input type="number" id="spleen" class="form-control form-input-modern" step="0.1" placeholder="cm"></div>
+        <div class="col-sm-4 col-md-4"><label class="measure-badge-sm mb-1 d-inline-block">Right Kidney (L×W)</label><div class="measure-group"><input type="number" id="rkidL" class="measure-input-xs" placeholder="L"> <span>×</span> <input type="number" id="rkidW" class="measure-input-xs" placeholder="W"></div></div>
+        <div class="col-sm-4 col-md-4"><label class="measure-badge-sm mb-1 d-inline-block">Left Kidney (L×W)</label><div class="measure-group"><input type="number" id="lkidL" class="measure-input-xs" placeholder="L"> <span>×</span> <input type="number" id="lkidW" class="measure-input-xs" placeholder="W"></div></div>
+      </div>
+    </div>
+    
+    <div id="maleSpecificBlock" class="gender-bg-male mt-3">
+      <div class="fw-bold mb-2"><i class="fas fa-mars"></i> Prostate Assessment</div>
+      <div class="row g-2 align-items-center">
+        <div class="col-md-7"><label class="measure-badge-sm">Dimensions (cm)</label><div class="measure-group mt-1"><input type="number" id="prostateX" placeholder="X" class="measure-input-xs"> <span>×</span> <input type="number" id="prostateY" placeholder="Y" class="measure-input-xs"> <span>×</span> <input type="number" id="prostateZ" placeholder="Z" class="measure-input-xs"></div></div>
+        <div class="col-md-4"><label class="measure-badge-sm">Weight (g)</label><input type="number" id="prostateWt" class="form-control measure-input-xs mt-1" placeholder="grams"></div>
+      </div>
+    </div>
+    
+    <div id="femaleSpecificBlock" class="gender-bg-female mt-3" style="display:none;">
+      <div class="fw-bold mb-3"><i class="fas fa-venus"></i> Gynecological Profile</div>
+      <div class="row g-3">
+        <div class="col-md-4"><span class="measure-badge-sm">Uterus (L×W×AP cm)</span><div class="measure-group mt-1"><input type="number" id="utL" class="measure-input-xs" placeholder="L"><span>×</span><input type="number" id="utW" class="measure-input-xs" placeholder="W"><span>×</span><input type="number" id="utAP" class="measure-input-xs" placeholder="AP"></div></div>
+        <div class="col-md-2"><span class="measure-badge-sm">Endometrium (mm)</span><input type="number" id="endometrium" class="form-control measure-input-xs mt-1" placeholder="mm"></div>
+        <div class="col-md-3"><span class="measure-badge-sm">Right Ovary (cm)</span><div class="measure-group"><input type="number" id="rovL" placeholder="L" class="measure-input-xs"><span>×</span><input type="number" id="rovW" placeholder="W" class="measure-input-xs"><span>×</span><input type="number" id="rovAP" placeholder="AP" class="measure-input-xs"></div></div>
+        <div class="col-md-3"><span class="measure-badge-sm">Left Ovary (cm)</span><div class="measure-group"><input type="number" id="lovL" placeholder="L" class="measure-input-xs"><span>×</span><input type="number" id="lovW" placeholder="W" class="measure-input-xs"><span>×</span><input type="number" id="lovAP" placeholder="AP" class="measure-input-xs"></div></div>
+        <div class="col-md-4"><span class="measure-badge-sm">Follicles (Rt / Lt)</span><div class="measure-group"><input type="number" id="folRt" class="measure-input-xs" placeholder="Rt"><span>/</span><input type="number" id="folLt" class="measure-input-xs" placeholder="Lt"></div></div>
+        <div class="col-md-4"><label class="small fw-semibold">Uterus Findings</label>
+          <select id="uterusFindingsSelect" class="form-select form-input-modern">
+            <option value="Normal in size and shape.">Normal in size and shape. </option>
+            <option value="Bulkly uterus with heterogeneous myometrial echotexture.">Bulkly uterus with heterogeneous myometrial echotexture.</option>
+            <option value="Multiple fibroids noted.">Multiple fibroids noted.</option>
+            <option value="Single fibroid noted.">Single fibroid noted.</option>
+            <option value="Anteverted/Retroverted uterus. Normal myometrial echotexture.">Anteverted/Retroverted uterus.</option>
+            <option value="Normal in size and shape. Myometrium appears homogenous. No fibroid seen.">Normal, No fibroid.</option>
+          </select>
+        </div>
+        <div class="col-md-4"><label class="small fw-semibold">Ovaries Findings</label>
+          <select id="ovariesFindingsSelect" class="form-select form-input-modern">
+            <option value="Both ovaries appear normal in size">Both ovaries normal.</option>
+            <option value="Both ovaries appear normal. No cystic or solid lesion seen.">Normal, no lesions.</option>
+            <option value="Simple cyst noted in right ovary.">Simple cyst right ovary.</option>
+            <option value="Simple cyst noted in left ovary.">Simple cyst left ovary.</option>
+            <option value="Multiple follicles noted in both ovaries.">Multiple follicles.</option>
+            <option value="PCOS features noted.">PCOS features.</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-4">
+      <div class="row g-3">
+        <div class="col-md-5"><label class="fw-semibold small">Liver</label>
+          <select id="liverSelect" class="form-select form-input-modern">
+            <option value="Is normal in size and Uniform echo texture">Is normal in size and Uniform echo texture</option>
+            <option value="Is normal in size and shows grade I fatty changes">Is normal in size and Show grade I fatty changes</option>
+            <option value="Is normal in size and Increased echo texture">Is normal in size and Increased echo texture</option>
+            <option value="Is normal in size and Mildly Increased echo texture">Is normal in size and Mildly Increased echo texture</option>
+            <option value="Is Increased in size and Increased echo texture">Is Increased in size and Increased echo texture</option>
+            <option value="Is enlarged in size and Increased echo texture">Is enlarged in size and Increased echo texture</option>
+            <option value="Is normal in size and Slightly Increased echo texture">Is normal in size and Slightly Increased echo texture</option>
+            <option value="Is enlarged in size and Uniform echo texture">Is enlarged in size and Uniform echo texture</option>
+          </select>
+          <input type="number" id="liverSizeCm" class="form-control form-input-modern mt-2" placeholder="Size (cm) optional">
+        </div>
+        <div class="col-md-4"><label class="fw-semibold small">Gall Bladder</label>
+          <select id="gallSelect" class="form-select form-input-modern">
+            <option value="Is adequately distended. No calculus or internal echoes are seen. Wall thickness is normal. The CBD is not dilated.">Is adequately distended. No calculus or internal echoes are seen. Wall thickness is normal. The CBD is not dilated.</option>
+            <option value="Contracted">Contracted</option>
+            <option value="Contracted AND post prandial">Contracted AND post prandial</option>
+            <option value="MINIMALLY DISTENDED.">MINIMALLY DISTENDED.</option>
+            <option value="Is Partially distended. No calculus or internal echoes are seen. Wall thickness is normal. The CBD is not dilated.">Is Partially distended. No calculus or internal echoes are seen. Wall thickness is normal. The CBD is not dilated.</option>
+            <option value="Is Partially distended - post prandial status. The CBD is not dilated.">Is Partially distended - post prandial status. The CBD is not dilated.</option>
+          </select>
+        </div>
+        <div class="col-md-3"><label class="fw-semibold small">Bladder</label>
+          <select id="bladderSelect" class="form-select form-input-modern">
+            <option value="Is normal contour.No intraluminal echoes are seen. No calculus or diverticulum is seen.">Is normal contour.No intraluminal echoes are seen. No calculus or diverticulum is seen.</option>
+            <option value="Partially Distended.No intraluminal echoes are seen. No calculus or diverticulum is seen.">Partially Distended.No intraluminal echoes are seen. No calculus or diverticulum is seen.</option>
+            <option value="Well Distended.No intraluminal echoes are seen. No calculus or diverticulum is seen.">Well Distended.No intraluminal echoes are seen. No calculus or diverticulum is seen.</option>
+            <option value="Not Distended.">Not Distended.</option>
+          </select>
+        </div>
+      </div>
+      <div class="row g-3 mt-2">
+        <div class="col-md-6"><label class="fw-semibold small">Primary Impression</label>
+          <select id="impressionSelect" class="form-select form-input-modern">
+            <option value="NO OBVIOUS ABNORMALITY IN THE VISUALIZED ABDOMINAL ORGANS">NO OBVIOUS ABNORMALITY IN THE VISUALIZED ABDOMINAL ORGANS</option>
+             <option value="FATTY LIVER">FATTY LIVER</option>
+            <option value="FATTY LIVER GRADE I">FATTY LIVER GRADE I</option>
+            <option value="FATTY LIVER GRADE II">FATTY LIVER GRADE II</option>
+            <option value="FATTY LIVER GRADE I WITH MILD HEPATOMEGALY">FATTY LIVER GRADE I WITH MILD HEPATOMEGALY</option>
+            <option value="HEPATIC CALCIFICATION - OLD HEALED GRANULOMA ">HEPATIC CALCIFICATION - OLD HEALED GRANULOMA. </option>
+             <option value="LEFT RENAL MICROLITH">LEFT RENAL MICROLITH</option>
+            <option value="CLINICAL AND BIO CHEMICAL">CLINICAL AND BIO CHEMICAL</option>
+            <option value="BILATERAL RENAL MICROLITHS">BILATERAL RENAL MICROLITHS</option>
+            <option value="RENAL MICROLITHIASIS">RENAL MICROLITHIASIS</option>
+            <option value="POST APPENDECTOMY STATUS">POST APPENDECTOMY STATUS</option>
+            <option value="UMBILICAL HERNIA">UMBILICAL HERNIA</option>
+             <option value="GALLBLADDER POLYPS">GALLBLADDER POLYPS</option>
+            <option value="MILD FATTY CHANGES IN LIVER">MILD FATTY CHANGES IN LIVER</option>
+            <option value="MILD HEPATOMEGALY WITH FATTY CHANGES">MILD HEPATOMEGALY WITH FATTY CHANGES </option>
+           <option value="F/S/O EARLY OR PROGRESSIVE BILATERAL MEDICAL RENAL  DISEASE">F/S/O EARLY OR PROGRESSIVE BILATERAL MEDICAL RENAL  DISEASE </option>
+            <option value="GRADE II WITH HEPATOMEGALY">GRADE II WITH HEPATOMEGALY</option>
+            <option value="LEFT RENAL CALCULUS">LEFT RENAL CALCULUS</option>
+            <option value="RIGHT RENAL CALCULUS">RIGHT RENAL CALCULUS</option>
+            <option value="NORMAL STUDY OF UTERUS AND OVARIES" class="femaleImpOpt">NORMAL STUDY OF UTERUS AND OVARIES</option>
+            <option value="UTERINE FIBROIDS" class="femaleImpOpt">UTERINE FIBROIDS</option>
+            <option value="SIMPLE OVARIAN CYST" class="femaleImpOpt">SIMPLE OVARIAN CYST</option>
+            <option value="POLYCYSTIC OVARIAN DISEASE" class="femaleImpOpt">POLYCYSTIC OVARIAN DISEASE</option>
+            <option value="ENDOMETRIOSIS" class="femaleImpOpt">ENDOMETRIOSIS</option>
+          </select>
+        </div>
+        <div class="col-md-6"><label class="fw-semibold small">Additional Impression</label>
+          <select id="additionalImpSelect" class="form-select form-input-modern">
+            <option value="">None</option>
+            <option value="LEFT RENAL CYST (BOSNIAK II).">LEFT RENAL CYST (BOSNIAK II).</option>
+            <option value="MILD HEPATOMEGALY">MILD HEPATOMEGALY</option>
+            <option value="GALLBLADDER SLUDGE">GALLBLADDER SLUDGE</option>
+            <option value="CLINICAL AND BIOCHEMICAL CORRELATION">CLINICAL AND BIOCHEMICAL CORRELATION</option>
+            <option value="CLINICAL AND XRAY KUB CORRELATION">CLINICAL AND XRAY KUB CORRELATION</option>
+            <option value="CLINICAL AND GYNECOLOGICAL CORRELATION" class="femaleImpOpt">CLINICAL AND GYNECOLOGICAL CORRELATION</option>
+            <option value="FOLLOW UP ULTRASOUND ADVISED" class="femaleImpOpt">FOLLOW UP ULTRASOUND ADVISED</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    
+    <div class="action-buttons">
+      <button class="btn btn-modern-primary" id="generateReportBtn"><i class="fas fa-file-alt me-2"></i>Generate Report</button>
+      <button class="btn btn-print-modern" id="printFinalBtn" disabled><i class="fas fa-print me-2"></i>Print / PDF</button>
+      <button class="btn btn-reset-modern" id="resetAllBtn"><i class="fas fa-undo-alt me-2"></i>Reset</button>
+    </div>
+  </div>
+  
+  <div class="preview-card-modern" id="previewContainer" style="display: none;">
+    <div class="preview-header-color" id="previewHeaderColor">
+      <h5 class="mb-0 fs-6 fw-bold"><i class="fas fa-clinic-medical me-2"></i>Ultrasound Report | Final Copy <span class="small opacity-75">(click to edit)</span></h5>
+    </div>
+    <div class="preview-body-editable" id="reportContentEditable" contenteditable="true"></div>
+  </div>
+</main>
+
+<script>
+  let currentGender = 'MALE';
+  const maleBlock = document.getElementById('maleSpecificBlock');
+  const femaleBlock = document.getElementById('femaleSpecificBlock');
+  const headerElem = document.getElementById('dynamicHeader');
+  const sectionTitle = document.getElementById('sectionTitleDynamic');
+  const previewHeaderSpan = document.getElementById('previewHeaderColor');
+  const genderHeaderTag = document.getElementById('genderHeaderTag');
+  const subHeaderSpan = document.getElementById('subHeaderText');
+  
+  function toggleGender(gender) {
+    currentGender = gender;
+    if(gender === 'MALE') {
+      maleBlock.style.display = 'block';
+      femaleBlock.style.display = 'none';
+      headerElem.classList.remove('female-header');
+      sectionTitle.classList.remove('female-section-header');
+      previewHeaderSpan.classList.remove('female-preview-header');
+      genderHeaderTag.innerText = '';
+      subHeaderSpan.innerText = 'Complete Abdomen | Male Protocol';
+      document.querySelectorAll('.femaleImpOpt').forEach(opt => opt.style.display = 'none');
+      document.getElementById('maleGenderToggle').classList.add('gender-male-active');
+      document.getElementById('femaleGenderToggle').classList.remove('gender-female-active');
+    } else {
+      maleBlock.style.display = 'none';
+      femaleBlock.style.display = 'block';
+      headerElem.classList.add('female-header');
+      sectionTitle.classList.add('female-section-header');
+      previewHeaderSpan.classList.add('female-preview-header');
+      genderHeaderTag.innerText = '+ Pelvis';
+      subHeaderSpan.innerText = 'Complete Abdomen & Pelvis | Female Protocol';
+      document.querySelectorAll('.femaleImpOpt').forEach(opt => opt.style.display = 'block');
+      document.getElementById('femaleGenderToggle').classList.add('gender-female-active');
+      document.getElementById('maleGenderToggle').classList.remove('gender-male-active');
+    }
+    if(document.getElementById('previewContainer').style.display === 'block') updatePreview();
+  }
+  
+  document.getElementById('maleGenderToggle').onclick = () => toggleGender('MALE');
+  document.getElementById('femaleGenderToggle').onclick = () => toggleGender('FEMALE');
+  toggleGender('MALE');
+  
+  function formatDateStr(dateVal) {
+    if(!dateVal) return new Date().toLocaleDateString('en-GB');
+    let d = new Date(dateVal);
+    return d.toLocaleDateString('en-GB');
+  }
+  
+  function formatWithConditionalBold(selectElement, selectedValue) {
+    if(selectElement.selectedIndex === 0) return selectedValue;
+    return `<strong>${selectedValue}</strong>`;
+  }
+  
+  function generateFullReport() {
+    const refVal = document.getElementById('refno').value +"-"+ document.getElementById('empid').value || 'NA';
+    const nameVal = document.getElementById('name').value.toUpperCase() || 'PATIENT';
+    const ageVal = document.getElementById('age').value || '—';
+    const examDisplay ="31/03/2026";
+    const spleenVal = document.getElementById('spleen').value;
+    const rKid = `${document.getElementById('rkidL').value || '-'} × ${document.getElementById('rkidW').value || '-'}`;
+    const lKid = `${document.getElementById('lkidL').value || '-'} × ${document.getElementById('lkidW').value || '-'}`;
+    
+    const liverSelectElem = document.getElementById('liverSelect');
+    const liverValue = liverSelectElem.value;
+    let liverSizeExtra = document.getElementById('liverSizeCm').value;
+    let liverFormatted = formatWithConditionalBold(liverSelectElem, liverValue);
+    let liverFinal = liverFormatted;
+    if(liverSizeExtra) liverFinal += ` (${liverSizeExtra} cm)`;
+    liverFinal += '. Intrahepatic biliary radicles, portal vein, hepatic veins and IVC appear normal.';
+    
+    const gallSelectElem = document.getElementById('gallSelect');
+    const gallValue = gallSelectElem.value;
+    const gallText = formatWithConditionalBold(gallSelectElem, gallValue);
+    
+    const bladderSelectElem = document.getElementById('bladderSelect');
+    const bladderValue = bladderSelectElem.value;
+    const bladderText = formatWithConditionalBold(bladderSelectElem, bladderValue);
+    
+    const impSelectElem = document.getElementById('impressionSelect');
+    const primaryImpValue = impSelectElem.value;
+    const primaryImp = formatWithConditionalBold(impSelectElem, primaryImpValue);
+    
+    const addImpSelectElem = document.getElementById('additionalImpSelect');
+    let additionalImpText = '';
+    if(addImpSelectElem.selectedIndex > 0) additionalImpText = formatWithConditionalBold(addImpSelectElem, addImpSelectElem.value);
+    
+    let reportHtml = `<div class="printable-report">
+    <br><br><br><br><BR>
+    <div class="text-center mb-4"><h5>USG ABDOMEN ${currentGender === 'FEMALE' ? '& PELVIS ' : ''}REPORT</h5></div>
+    <div class="row small mb-3"><div class="col-6"><strong>Ref No:</strong> ${refVal}<br><strong>Name :</strong> ${currentGender === 'MALE' ? 'Mr.' : 'Ms.'} ${nameVal}<br><strong>Age/Sex:</strong> ${ageVal} / ${currentGender}</div>
+    <div class="col-6 text-end"><strong>Exam Date:</strong> ${examDisplay}</div></div>
+    <hr>
+    <div><span class="findings-print-title">LIVER:</span> ${liverFinal}</div>
+    <div class="mt-2"><span class="findings-print-title">GALL BLADDER:</span> ${gallText}</div>
+    <div class="mt-2"><span class="findings-print-title">PANCREAS:</span> Appears normal in size and shows uniform echo texture. The pancreatic duct is normal. No calcifications are seen.</div>
+    <div class="mt-2"><span class="findings-print-title">SPLEEN:</span> Appears normal in size and shows uniform echo texture. ${spleenVal ? `Its Measures about <strong>${spleenVal} cm</strong>.` : ''}</div>
+    <div class="mt-2"><span class="findings-print-title">KIDNEYS:</span> RT Kidney: <strong>${rKid}</strong> cm. LT Kidney: <strong>${lKid}</strong> cm. Renal cortical echoes and CMD normal on both sides.Pelvicalyceal system on both sides appears normal.</div>
+    <div class="mt-2"><span class="findings-print-title">BLADDER:</span> ${bladderText}</div>`;
+    
+    if(currentGender === 'MALE') {
+      const prostateX = document.getElementById('prostateX').value || '-';
+      const prostateY = document.getElementById('prostateY').value || '-';
+      const prostateZ = document.getElementById('prostateZ').value || '-';
+      const prostateDim = `${prostateX}×${prostateY}×${prostateZ}`;
+      const prostWeight = document.getElementById('prostateWt').value;
+      reportHtml += `<div class="mt-2"><span class="findings-print-title">PROSTATE:</span> Normal in size and  ${prostateDim !== '-' ? `Its Measures about <strong>${prostateDim} cm</strong>.` : ''} <strong>${prostWeight || ''}</strong></div>`;
+    } else {
+      const utL = document.getElementById('utL').value || '-', utW = document.getElementById('utW').value || '-', utAP = document.getElementById('utAP').value || '-';
+      const endoVal = document.getElementById('endometrium').value || '-';
+      const rov = `${document.getElementById('rovL').value || '-'}×${document.getElementById('rovW').value || '-'}×${document.getElementById('rovAP').value || '-'}`;
+      const lov = `${document.getElementById('lovL').value || '-'}×${document.getElementById('lovW').value || '-'}×${document.getElementById('lovAP').value || '-'}`;
+      const folRt = document.getElementById('folRt').value || '-', folLt = document.getElementById('folLt').value || '-';
+      const uterusSelectElem = document.getElementById('uterusFindingsSelect');
+      const uterusFindVal = formatWithConditionalBold(uterusSelectElem, uterusSelectElem.value);
+      const ovariesSelectElem = document.getElementById('ovariesFindingsSelect');
+      const ovaryFindVal = formatWithConditionalBold(ovariesSelectElem, ovariesSelectElem.value);
+      reportHtml += `<div class="mt-2"><span class="findings-print-title">UTERUS:</span> ${uterusFindVal} (<strong>${utL}×${utW}×${utAP}</strong> cm). Endometrium: <strong>${endoVal}</strong> mm.</div>
+      <div class="mt-2"><span class="findings-print-title">OVARIES:</span> ${ovaryFindVal} | Right: <strong>${rov}</strong> cm, Left: <strong>${lov}</strong> cm. Follicles: Rt <strong>${folRt}</strong> / Lt <strong>${folLt}</strong></div>`;
+    }
+    
+    let impressionBlock = `<div class="impression-gold mt-3"><strong>📋 IMPRESSION:</strong><br>• ${primaryImp}`;
+    if(additionalImpText) impressionBlock += `<br>• ${additionalImpText}`;
+    impressionBlock += `</div>`;
+    reportHtml += impressionBlock + `</div>`;
+    return reportHtml;
+  }
+  
+  function updatePreview() {
+    const content = generateFullReport();
+    document.getElementById('reportContentEditable').innerHTML = content;
+    document.getElementById('previewContainer').style.display = 'block';
+    document.getElementById('printFinalBtn').disabled = false;
+    document.getElementById('previewContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  
+  function printReportNow() {
+    const contentEditableDiv = document.getElementById('reportContentEditable').innerHTML;
+    const win = window.open('', '_blank');
+    win.document.write(`<!DOCTYPE html><html><head><title>USG Abdomen Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      @page { size: A4; margin: 1.8cm 1.5cm; }
+      body { font-family: 'Roboto', system-ui, sans-serif; background: white; padding: 0; margin: 0; font-size: 11pt; line-height: 1.6; color: black; }
+      .printable-report { max-width: 100%; }
+      .printable-report h5 { font-family: 'Roboto', sans-serif; font-size: 18pt; font-weight: 700; color: black; margin-bottom: 15px; text-transform: uppercase; border-bottom: 1.5px solid black; display: inline-block; padding-bottom: 5px; }
+      .findings-print-title { font-weight: 700; font-size: 10pt; text-transform: uppercase; letter-spacing: 0.5px; color: black; border-bottom: 1px solid #999; display: inline-block; margin-top: 14px; margin-bottom: 7px; }
+      strong { font-weight: 700; color: black; }
+      .impression-gold { background: #f0f0f0; border-left: 3px solid #666; padding: 12px 16px; margin-top: 16px; font-size: 11pt; }
+      hr { margin: 12px 0; border: 0; height: 1px; background: #ccc; }
+      .row { display: flex; margin-bottom: 8px; } .col-6 { width: 50%; } .text-center { text-align: center; } .text-end { text-align: right; }
+      .small { font-size: 10pt; } .mt-2 { margin-top: 10px; } .mt-3 { margin-top: 14px; } .mb-3 { margin-bottom: 14px; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    </style>
+    </head><body>${contentEditableDiv}</body></html>`);
+    win.document.close();
+    win.print();
+  }
+  
+  function resetAll() {
+    if(confirm('Reset all fields? All data will be cleared.')) {
+      document.querySelectorAll('input:not([type="hidden"]), select').forEach(el => {
+        if(el.type !== 'button' && el.tagName !== 'BUTTON') {
+          if(el.type === 'date') el.value = new Date().toISOString().split('T')[0];
+          else if(el.tagName === 'SELECT') el.selectedIndex = 0;
+          else el.value = '';
+        }
+      });
+      document.getElementById('examDate').value = new Date().toISOString().split('T')[0];
+      toggleGender('MALE');
+      document.getElementById('previewContainer').style.display = 'none';
+      document.getElementById('printFinalBtn').disabled = true;
+    }
+  }
+  
+  document.getElementById('generateReportBtn').onclick = updatePreview;
+  document.getElementById('printFinalBtn').onclick = printReportNow;
+  document.getElementById('resetAllBtn').onclick = resetAll;
+  document.getElementById('examDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('liveDate').innerText = new Date().toLocaleDateString('en-GB');
+  toggleGender('MALE');
+  
+  const allInputs = document.querySelectorAll('input, select');
+  allInputs.forEach(input => {
+    input.addEventListener('change', () => { if(document.getElementById('previewContainer').style.display === 'block') updatePreview(); });
+  });
+</script>
+</body>
+</html>
